@@ -3,10 +3,10 @@
 ## Harmonogram dnia (28.08.2026)
 
 - 14:00-14:15 - Ceremonia zaślubin - na miejscu, bez przejazdów
-- 14:15-14:45 - Życzenia od gości - przy 85 osobach ok. 30 minut
+- 14:15-14:45 - Życzenia od gości
 - 14:45-15:00 - Toast szampanem - zaproszenie gości do stołów
 - 15:00-16:00 - Uroczysty obiad - dwuczęściowy ciepły posiłek (zupa i danie główne)
-- 16:30-17:00 - Beza / tort
+- 16:30-17:00 - Beza
 - 17:00-19:00 - Pierwszy taniec + otwarcie parkietu - oficjalne otwarcie parkietu;
   pierwszy blok taneczny; idealny moment na zdjęcia z gośćmi, póki wszyscy mają
   mnóstwo energii
