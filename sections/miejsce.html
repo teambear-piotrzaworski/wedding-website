@@ -1,0 +1,104 @@
+<section id="miejsce" class="w-act w-act--tight" data-sc-act="flow" data-sky-hours="13.6 13.9">
+<style>
+  /* Akt 2 "miejsce". Wszystko scopowane przez #miejsce.
+     Sekcja nie rysuje tla ani nieba: grunt nalezy do warstwy .sky. */
+
+  /* Rama welonu: wezsza niz .w-wrap, zeby zageszczenie tla siedzialo dokladnie
+     pod kolumna tekstu, a nie pod cala szerokoscia strony. */
+  #miejsce .mjs-frame {
+    position: relative;
+    max-width: 46rem;
+  }
+
+  /* Welon. Tekst tej sekcji przejezdza przez cale okno, wiec pod spodem bywa
+     i jasny pas horyzontu, i ciemna tafla jeziora. Ksztalt bierzemy z theme.css
+     (plateau na powierzchni kopii, wtopienie na zewnatrz), tutaj tylko dlugosc:
+     blok jest tu wysoki, wiec ogon moze byc dluzszy niz domyslny. */
+  #miejsce .w-veil {
+    --veil-y: clamp(4rem, 22vh, 15rem);
+    opacity: 0.6;
+  }
+  /* Kolumna przejezdza przez cale okno, wiec pod akapitem bywa i jasny pas
+     nieba, i ciemna linia dalszego brzegu. Przygaszony inkaust nie utrzymuje
+     tam 4.5:1 przy zadnym rozsadnym pasie (zmierzone: 1.99:1), a pas trzeba
+     trzymac lekki, bo ma byc niewidoczny. Wiec proza bierze pelny inkaust,
+     a hierarchie niesie stopien i miara. */
+  #miejsce .w-body { color: var(--sc-ink); }
+
+  /* Rytm kolumny: ciasno miedzy naglowkiem a lede, szeroko wokol horyzontu. */
+  #miejsce .mjs-col { gap: var(--sc-4); }
+
+  /* Wlos horyzontu. Jako dziecko gridu z justify-items: start musi dostac
+     rozciagniecie, inaczej <hr> bez tresci ma zerowa szerokosc. */
+  #miejsce .mjs-horizon {
+    justify-self: stretch;
+    width: 100%;
+    background: var(--sc-hairline-strong);
+    /* Wiecej powietrza nad wlosem niz pod nim: to granica miedzy lirycznym
+       otwarciem a czescia praktyczna, a nie ozdobnik przy akapicie. */
+    margin-block: var(--sc-7) var(--sc-6);
+  }
+
+  #miejsce .mjs-where {
+    display: grid;
+    justify-items: start;
+    gap: var(--sc-4);
+    margin-block-start: var(--sc-6);
+  }
+
+  #miejsce address {
+    font-style: normal;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--sc-ink);
+  }
+  #miejsce .mjs-venue {
+    font-family: var(--sc-font-display);
+    font-size: var(--sc-t-lg);
+    line-height: 1.18;
+    letter-spacing: var(--sc-track-snug);
+  }
+  #miejsce .mjs-line {
+    font-size: var(--sc-t-sm);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  #miejsce .mjs-map { margin: 0; }
+
+  @media (max-width: 700px) {
+    #miejsce .mjs-horizon { margin-block: var(--sc-5) var(--sc-4); }
+    #miejsce .mjs-where { margin-block-start: var(--sc-5); }
+  }
+</style>
+
+  <div class="w-wrap">
+    <div class="mjs-frame">
+      <span class="w-veil" aria-hidden="true"></span>
+
+      <div class="w-col w-col--lead w-above mjs-col" data-sc-in data-sc-stagger="60">
+        <h2 class="w-h2">Nad brzegiem jeziora Święcajty</h2>
+
+        <p class="w-lede">Ślub w plenerze, tuż nad wodą. Ładną pogodę już zamówiliśmy ;)</p>
+
+        <hr class="w-rule mjs-horizon" data-sc-reveal="right" data-sc-reveal-at="0.30 0.52">
+
+        <p class="w-body">Zaraz po ceremonii zaczyna się wesele w Tawernie Ognisty Ptak. Wszystko dzieje się w jednym miejscu, więc nie musicie martwić się o transport między ceremonią a przyjęciem.</p>
+
+        <div class="mjs-where">
+          <address>
+            <span class="mjs-venue">Port Ognisty Ptak</span>
+            <span class="mjs-line">Sztynorcka 6, Ogonki</span>
+            <span class="mjs-line">Polska</span>
+          </address>
+
+          <p class="mjs-map">
+            <a class="w-link"
+               href="https://www.google.com/maps/search/?api=1&amp;query=Port+Ognisty+Ptak+Sztynorcka+6+Ogonki"
+               target="_blank" rel="noopener">Zobacz na mapie<span class="w-sr"> (otwiera się w nowej karcie)</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

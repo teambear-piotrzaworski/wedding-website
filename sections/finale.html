@@ -1,0 +1,308 @@
+<section id="informacje" class="w-act" data-sc-act="flow" data-sky-hours="25.1 25.6">
+<style>
+/* ==========================================================================
+   PACZKA D - akty 7 i 8 (informacje, potwierdzenie). Wszystkie selektory scopowane id sekcji.
+   Kolory, kroje i skale wylacznie z theme.css / API nieba.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- AKT 7 -- */
+
+/* Pas swiatla stoi OBOK odslony, nie w niej: clip-path reveala tnie wlasny
+   border box, wiec pas zamkniety w srodku zostalby przyciety do prostokata
+   bloku i z bezksztaltnego zejscia zrobilaby sie plyta. Ten sam powod ma
+   harness kontrastu: chowa zawartosc cue razem z jego dzieckiem. */
+#informacje { --w-item-veil: 0.5; --veil-y: clamp(3.5rem, 20vh, 14rem); }
+#informacje .info__glowa { position: relative; padding-block-end: var(--sc-6); width: max-content; max-width: 100%; }
+#informacje .info__odslona { padding-block: 0.1em; }
+
+#informacje .info__lista { margin: 0; }
+
+#informacje .info__poz {
+  position: relative;
+  padding-block: clamp(1.15rem, 2.2vw, 1.9rem);
+  border-block-start: 1px solid var(--sc-hairline);
+}
+#informacje .info__poz:last-child {
+  border-block-end: 1px solid var(--sc-hairline);
+}
+
+#informacje dt {
+  font-family: var(--sc-font-text);
+  font-size: var(--sc-t-lg);
+  font-weight: 600;
+  letter-spacing: var(--sc-track-normal);
+  line-height: 1.24;
+  color: var(--sc-ink);
+}
+#informacje dd {
+  margin: 0;
+  display: grid;
+  gap: var(--sc-4);
+}
+/* Pelny inkaust, nie przygaszony: proza lezy tu wprost na planszy nocnej,
+   a przygaszony inkaust nie utrzymuje nad nia 4.5:1 przy pasie tak lekkim,
+   zeby pozostal niewidoczny (zmierzone: 1.74:1). */
+#informacje dd p {
+  margin: 0;
+  font-size: var(--sc-t-base);
+  line-height: var(--sc-leading-body);
+  color: var(--sc-ink);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+/* Blok prezentow niesie tu najwiecej i dostaje wiecej powietrza. */
+#informacje .info__poz--prezenty {
+  padding-block: clamp(1.75rem, 3.4vw, 2.9rem);
+}
+#informacje .info__poz--prezenty dd p:first-child {
+  font-family: var(--sc-font-display);
+  font-style: italic;
+  font-size: var(--sc-t-xl);
+  line-height: 1.3;
+  color: var(--sc-ink);
+  max-width: 24ch;
+}
+
+/* Probki palety: piec FAKTYCZNYCH kolorow wesela (ze strony referencyjnej pary),
+   nie role nieba. To jedyne miejsce na stronie z wlasnymi wartosciami koloru:
+   dress code musi pokazac te barwy, ktore goscie maja u siebie dopasowac, a role
+   --sky-* przewracaja sie razem ze swiatem i o tej godzinie pokazalyby noc.
+   Kolejnosc: fiolet, roz, bursztyn, pomarancz, ceglasta czerwien. */
+#informacje {
+  --w-paleta-1: #8a2be2;
+  --w-paleta-2: #ff8297;
+  --w-paleta-3: #ffae00;
+  --w-paleta-4: #ff7e2f;
+  --w-paleta-5: #c94143;
+  /* Obrys probek: wlos z inkaustu godziny, wiec na planszy nocnej jest jasny.
+     Mocniejszy niz --sc-hairline-strong, bo fiolet i czerwien same z siebie
+     gasna na granatowym niebie. Zaden glow, zwykla krawedz. */
+  --w-paleta-obrys: color-mix(in oklab, var(--sc-ink) 62%, transparent);
+}
+
+#informacje .info__paleta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+#informacje .info__paleta > li {
+  position: relative;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-inline-end: -0.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--w-paleta-obrys);
+  box-shadow: var(--sc-e1);
+}
+#informacje .info__paleta > li:nth-child(1) { background: var(--w-paleta-1); }
+#informacje .info__paleta > li:nth-child(2) { background: var(--w-paleta-2); }
+#informacje .info__paleta > li:nth-child(3) { background: var(--w-paleta-3); }
+#informacje .info__paleta > li:nth-child(4) { background: var(--w-paleta-4); }
+#informacje .info__paleta > li:nth-child(5) { background: var(--w-paleta-5); margin-inline-end: 0; }
+
+@media (max-width: 700px) {
+  #informacje.w-act { padding-block: var(--sc-8); }
+}
+
+/* ---------------------------------------------------------------- AKT 8 -- */
+/* Odwrocenie plakatu: najmniejszy typ na calej stronie. */
+
+#potwierdzenie .fin {
+  display: grid;
+  justify-items: center;
+  gap: var(--sc-7);
+  width: 100%;
+  max-width: 34rem;
+}
+
+#potwierdzenie .fin__karta {
+  display: grid;
+  gap: var(--sc-4);
+  width: 100%;
+  text-align: center;
+}
+
+#potwierdzenie .fin__tytul {
+  margin: 0;
+  font-family: var(--sc-font-text);
+  font-size: var(--sc-t-sm);
+  font-weight: 600;
+  letter-spacing: var(--sc-track-wide);
+  text-transform: uppercase;
+  color: var(--sc-ink);
+  line-height: 1.3;
+}
+
+#potwierdzenie .fin__prosba,
+#potwierdzenie .fin__wybor {
+  margin: 0;
+  font-size: var(--sc-t-sm);
+  line-height: 1.62;
+  color: var(--sc-ink-soft);
+  max-width: 40ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+#potwierdzenie .fin__prosba time { color: var(--sc-ink); white-space: nowrap; }
+#potwierdzenie .fin__wybor .w-label { color: var(--sc-ink); }
+
+#potwierdzenie .fin__telefony {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sc-1);
+  justify-items: center;
+}
+#potwierdzenie .fin__telefony a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  font-size: var(--sc-t-base);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+#potwierdzenie .fin__zegnaj {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--sc-t-lg);
+  line-height: 1.2;
+  color: var(--sc-ink);
+}
+
+#potwierdzenie .fin__stopka {
+  display: grid;
+  justify-items: center;
+  gap: var(--sc-3);
+}
+#potwierdzenie .fin__podpis {
+  margin: 0;
+  font-size: var(--sc-t-sm);
+  line-height: 1.5;
+  color: var(--sc-ink-soft);
+}
+#potwierdzenie .fin__kreska {
+  width: 3.5rem;
+  background: var(--sc-hairline-strong);
+}
+#potwierdzenie .fin__data {
+  margin: 0;
+  font-size: var(--sc-t-xs);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: var(--sc-track-wide);
+  color: var(--sc-ink-soft);
+}
+
+/* Niskie okna: karta zamkniecia i tak musi zmiescic sie w scenie. */
+@media (max-height: 660px) {
+  #potwierdzenie .fin { gap: var(--sc-5); }
+  #potwierdzenie .fin__karta { gap: var(--sc-3); }
+  #potwierdzenie .fin__telefony a { padding-block: 0.4rem; }
+}
+</style>
+
+  <div class="w-wrap">
+
+    <div class="info__glowa">
+      <span class="w-veil" aria-hidden="true"></span>
+      <div class="info__odslona w-above" data-sc-reveal="left" data-sc-reveal-at="0.02 0.18">
+        <h2 class="w-h2">Istotne informacje</h2>
+      </div>
+    </div>
+
+    <dl class="info__lista">
+
+      <div class="info__poz">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.12 0.30">
+        <dt>Parking</dt>
+        <dd><p>Duży i bezpłatny, na miejscu. Auto spokojnie zostaje na noc.</p></dd>
+        </div>
+      </div>
+
+      <div class="info__poz">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.20 0.38">
+        <dt>Transport</dt>
+        <dd><p>Do miejsca noclegu w promieniu 20 km podwiezie Was kierowca. Wystarczy umówić się z nim wcześniej telefonicznie.</p></dd>
+        </div>
+      </div>
+
+      <div class="info__poz">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.28 0.46">
+        <dt>Dress code</dt>
+        <dd>
+          <p>Paleta wesela to odcienie zachodu słońca. Tyle wskazówki, reszta należy do Was.</p>
+          <ul class="info__paleta">
+            <li><span class="w-sr">fiolet</span></li>
+            <li><span class="w-sr">róż</span></li>
+            <li><span class="w-sr">bursztyn</span></li>
+            <li><span class="w-sr">pomarańcz</span></li>
+            <li><span class="w-sr">ceglasta czerwień</span></li>
+          </ul>
+        </dd>
+        </div>
+      </div>
+
+      <div class="info__poz info__poz--prezenty">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.36 0.54">
+        <dt>Prezenty</dt>
+        <dd>
+          <p>Najważniejsza jest dla nas Wasza obecność.</p>
+          <p>Zamiast kwiatów ucieszy nas kawa w ziarnach albo herbata. Zamiast tradycyjnych prezentów: wkład w nasz wymarzony dom.</p>
+        </dd>
+        </div>
+      </div>
+
+      <div class="info__poz">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.44 0.62">
+        <dt>Alergie pokarmowe</dt>
+        <dd><p>Z dań wykluczone są orzechy, nasiona i pestki.</p></dd>
+        </div>
+      </div>
+
+      <div class="info__poz">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="info__odslona w-split w-above" data-sc-reveal="left" data-sc-reveal-at="0.51 0.69">
+        <dt>Poprawiny</dt>
+        <dd><p>Nie planujemy poprawin, więc na weselu nie oszczędzajcie energii :)</p></dd>
+        </div>
+      </div>
+
+    </dl>
+  </div>
+</section>
+
+<section id="potwierdzenie" data-sc-act="pin" data-sc-span="1.15" data-sky-hours="25.7 26.0">
+  <div data-sc-stage class="w-stage w-stage--center">
+    <div class="fin">
+
+      <div class="fin__karta w-panel" data-sc-cue="0.06">
+        <h2 class="fin__tytul">Potwierdzenie przybycia</h2>
+        <p class="fin__prosba">Dajcie nam znać do <time datetime="2026-06-28">28.06.2026</time>, SMS-em albo telefonicznie.</p>
+        <ul class="fin__telefony">
+          <li><a class="w-link" href="tel:+48607651915">Zosia +48 607 651 915</a></li>
+          <li><a class="w-link" href="tel:+48537341796">Piotrek +48 537 341 796</a></li>
+        </ul>
+        <p class="fin__wybor">Przy potwierdzeniu prosimy o wybór menu: <span class="w-label">standard</span> albo <span class="w-label">vega</span>.</p>
+      </div>
+
+      <p class="fin__zegnaj" data-sc-cue="0.34">Do zobaczenia!</p>
+
+      <footer class="fin__stopka" data-sc-cue="0.58">
+        <p class="fin__podpis">Ściskamy, Zosia i Piotrek</p>
+        <hr class="w-rule fin__kreska">
+        <p class="fin__data"><time datetime="2026-08-28">28.08.2026</time></p>
+      </footer>
+
+    </div>
+  </div>
+</section>

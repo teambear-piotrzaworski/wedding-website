@@ -1,0 +1,270 @@
+<section id="hero" data-sc-act="pin" data-sc-span="1.7" data-sky-hours="13.15 13.55">
+<style>
+  /* ==== PACZKA A - hero. Wszystkie selektory scopowane #hero. ============
+     Device: pin (1.7 vh) + jedno cue w formie greet. Osiadanie plakatu
+     napedzane --sc-p (transform na wewnetrznym opakowaniu, nie na elemencie
+     z cue: cue pisze wlasny transform).                                    */
+
+  /* Kotwica: wysrodkowana. Plakat siedzi optycznie nieco nad srodkiem sceny,
+     zeby odliczanie nie schodzilo za nisko w tafle jeziora. Wysokosc sceny i
+     zapasowe krycie bez JS zalatwia juz theme.css dla calej strony. */
+  #hero .w-stage {
+    padding-bottom: calc(var(--sc-8) + clamp(0rem, 4vh, 3rem));
+  }
+
+  #hero .hero-plakat { width: 100%; }
+
+  /* Welon: ksztalt i role kolorow z theme.css, tutaj tylko dlugosc wtopienia.
+     Plakat stoi na najtrudniejszym gruncie strony: przez jego dolna czesc
+     biegnie ciemny pas dalszego brzegu i linia horyzontu, wiec ogon welonu musi
+     byc dlugi, zeby czytal sie jak zageszczenie swiatla, a nie jak plama.
+     Na gruncie fotograficznym "dlugi" znaczy wiecej niz nad gradientem: przy
+     7vh gora welonu wypadala rownolegle do horyzontu i plakat czytal sie jak
+     mleczna szyba postawiona na jeziorze. */
+  #hero .w-veil--wide {
+    --veil-y: clamp(4.5rem, 26vh, 18rem);
+    opacity: 0.58;
+  }
+
+  #hero .hero-osiadanie {
+    position: relative;
+    max-width: min(58rem, 100%);
+    margin-inline: auto;
+    transform-origin: 50% 44%;
+    transform:
+      translate3d(0, calc(var(--sc-p, 0) * 1.7vh), 0)
+      scale(calc(1 - var(--sc-p, 0) * 0.038));
+    will-change: transform;
+  }
+
+  /* --- 1. imiona: skala plakatowa, sufit takze w vh, zeby nic nie wyszlo
+         poza ekran na niskim oknie. Cormorant chce trackingu kolo zera. --- */
+  #hero .hero-imiona {
+    font-size: min(var(--w-t-poster), 19vh);
+  }
+  #hero .hero-spojnik {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.72em;
+    margin-inline: 0.04em;
+    color: var(--sc-ink-soft);
+  }
+
+  /* --- 2. data ------------------------------------------------------- */
+  #hero .hero-data {
+    margin-top: clamp(0.7rem, 1.9vh, 1.5rem);
+    font-size: min(clamp(1.05rem, 0.85rem + 1.1vw, 1.9rem), 4.2vh);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;   /* korekta optyczna: tracking dokleja luke z prawej */
+    text-transform: uppercase;
+    color: var(--sc-ink);
+  }
+
+  /* --- 3. jedno zdanie ----------------------------------------------- */
+  #hero .hero-zdanie {
+    margin-top: clamp(1.1rem, 3.4vh, 2.6rem);
+    margin-inline: auto;
+    max-width: 42ch;
+    font-size: min(clamp(1rem, 0.94rem + 0.4vw, 1.22rem), 3.2vh);
+    line-height: 1.6;
+    /* Jedna linia plakatu, nie akapit: balance lamie ja na przecinku zamiast
+       zostawiac "po ceremonii" samo na koncu wiersza. */
+    text-wrap: balance;
+    /* Inkaust, nie inkaust-soft: to zdanie wypada na wysokosci horyzontu i
+       ciemnego pasa brzegu, gdzie kolor przygaszony schodzi ponizej 4.5:1. */
+    color: var(--sc-ink);
+  }
+
+  /* --- 4. odliczanie -------------------------------------------------- */
+  #hero .hero-odliczanie {
+    display: block;
+    margin-top: clamp(1.2rem, 4vh, 3rem);
+  }
+  #hero .hero-zywe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.6rem, 3vw, 2.4rem);
+  }
+  #hero .hero-slot {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: clamp(0.15rem, 0.7vh, 0.4rem);
+    min-width: clamp(4.2rem, 11vw, 6.5rem);
+  }
+  /* Liczby na tabularnych cyfrach, zeby wiersz nie skakal co sekunde;
+     stala szerokosc slotu trzyma go w miejscu takze przy zmianie odmiany. */
+  #hero .hero-liczba {
+    font-family: var(--sc-font-display);
+    font-size: min(clamp(1.7rem, 1.1rem + 2.4vw, 3rem), 6.5vh);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+    color: var(--sc-ink);
+  }
+  /* Inkaust, nie inkaust-soft: dolna krawedz plakatu potrafi wypasc na tafli
+     jeziora, gdzie welon jest juz cienki. Hierarchie robi skala, nie kolor. */
+  #hero .hero-jednostka {
+    font-family: var(--sc-font-text);
+    font-size: min(var(--sc-t-sm), 2.3vh);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    color: var(--sc-ink);
+  }
+  #hero .hero-po {
+    display: none;
+    font-size: min(clamp(1rem, 0.94rem + 0.4vw, 1.22rem), 3.2vh);
+    line-height: 1.6;
+    color: var(--sc-ink);
+  }
+  #hero .hero-odliczanie.hero-odliczanie--po .hero-zywe { display: none; }
+  #hero .hero-odliczanie.hero-odliczanie--po .hero-po   { display: block; }
+
+  /* Telefon dostaje plansze pionowa, na ktorej trzciny siegaja wyzej i wchodza
+     pod dolna krawedz plakatu. Zmierzone: podpisy odliczania siadaja tam
+     dokladnie na 4.50:1, czyli bez zapasu. Pas dostaje wiec troche wiecej;
+     ksztaltu i tak nie ma, wiec nie ma czego zobaczyc. */
+  @media (max-width: 700px) {
+    #hero .w-veil--wide { opacity: 0.68; }
+  }
+
+  @media (max-height: 620px) {
+    #hero .w-stage { padding-block: var(--sc-5); }
+    #hero .hero-imiona { font-size: min(var(--w-t-poster), 15vh); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hero .hero-osiadanie { transform: none; }
+  }
+</style>
+
+  <div data-sc-stage class="w-stage w-stage--center">
+    <!-- Greet bez wygaszania: rIn 0, rOut 0, wiec plakat jest obecny od
+         pierwszego piksela i zostaje. Wczesniej gasl przed koncem aktu, a data,
+         godzina i odliczanie to informacja, nie efekt. Kadr i tak oddaje sam
+         pin, kiedy scena zjezdza w gore.
+
+         Cue siedzi na bloku kopii, NIE nad welonem: harness kontrastu chowa
+         [data-sc-cue] razem z cala zawartoscia, wiec welon zamkniety w srodku
+         cue znika razem z tekstem, ktory ma chronic, i kazda linia jest
+         oceniana na golym niebie. -->
+    <div class="hero-plakat">
+      <div class="hero-osiadanie">
+        <span class="w-veil w-veil--wide" aria-hidden="true"></span>
+        <div class="w-above" data-sc-cue="0 1 0 0">
+
+          <h1 class="w-h1 hero-imiona">Zosia <span class="hero-spojnik">i</span> Piotrek</h1>
+
+          <p class="w-fig hero-data">28 sierpnia 2026</p>
+
+          <!-- twarde spacje: jednoliterowe wyrazy nie zostaja na koncu wiersza,
+               a lamanie wypada na przecinku, nie w srodku "po ceremonii" -->
+          <p class="w-body hero-zdanie">Ślub o&nbsp;14:00 nad jeziorem Święcajty, po&nbsp;ceremonii wesele w&nbsp;tym samym miejscu.</p>
+
+          <time class="hero-odliczanie" datetime="2026-08-28T14:00:00+02:00" data-hero-odliczanie>
+            <span class="hero-zywe" data-hero-zywe>
+              <span class="w-sr">Do ślubu zostało: </span>
+              <span class="hero-slot">
+                <span class="hero-liczba" data-hero-liczba></span>
+                <span class="hero-jednostka" data-hero-jednostka></span>
+              </span>
+              <span class="hero-slot">
+                <span class="hero-liczba" data-hero-liczba></span>
+                <span class="hero-jednostka" data-hero-jednostka></span>
+              </span>
+              <span class="hero-slot">
+                <span class="hero-liczba" data-hero-liczba></span>
+                <span class="hero-jednostka" data-hero-jednostka></span>
+              </span>
+              <span class="hero-slot">
+                <span class="hero-liczba" data-hero-liczba></span>
+                <span class="hero-jednostka" data-hero-jednostka></span>
+              </span>
+            </span>
+            <span class="hero-po">Ten dzień już za nami. Dziękujemy, że byliście z nami!</span>
+          </time>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* Odliczanie hero. Bez globali, bez nasluchu na scroll. */
+(function () {
+  var sekcja = document.getElementById('hero');
+  if (!sekcja) return;
+
+  var zegar = sekcja.querySelector('[data-hero-odliczanie]');
+  var liczby = sekcja.querySelectorAll('[data-hero-liczba]');
+  var jednostki = sekcja.querySelectorAll('[data-hero-jednostka]');
+  if (!zegar || liczby.length !== 4 || jednostki.length !== 4) return;
+
+  /* 28.08.2026, godzina 14:00 czasu polskiego (UTC+2) = 12:00 UTC */
+  var CEL = Date.UTC(2026, 7, 28, 12, 0, 0);
+
+  /* [1, 2 do 4, reszta] */
+  var FORMY = [
+    ['dzień', 'dni', 'dni'],
+    ['godzina', 'godziny', 'godzin'],
+    ['minuta', 'minuty', 'minut'],
+    ['sekunda', 'sekundy', 'sekund']
+  ];
+
+  function odmien(n, formy) {
+    var setki = n % 100;
+    var jednostka = n % 10;
+    if (n === 1) return formy[0];
+    if (jednostka > 1 && jednostka < 5 && (setki < 12 || setki > 14)) return formy[1];
+    return formy[2];
+  }
+
+  var tyk = null;
+  var koniec = false;
+
+  function stop() {
+    if (tyk) { clearInterval(tyk); tyk = null; }
+  }
+
+  function pokaz() {
+    var roznica = CEL - Date.now();
+
+    if (roznica <= 0) {
+      koniec = true;
+      zegar.classList.add('hero-odliczanie--po');
+      stop();
+      return;
+    }
+
+    var s = Math.floor(roznica / 1000);
+    var wartosci = [
+      Math.floor(s / 86400),
+      Math.floor(s / 3600) % 24,
+      Math.floor(s / 60) % 60,
+      s % 60
+    ];
+
+    for (var i = 0; i < 4; i++) {
+      var w = wartosci[i];
+      liczby[i].textContent = String(w);
+      jednostki[i].textContent = odmien(w, FORMY[i]);
+    }
+  }
+
+  function start() {
+    pokaz();
+    if (!koniec && !tyk) tyk = setInterval(pokaz, 1000);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  if (document.hidden) pokaz(); else start();
+})();
+</script>

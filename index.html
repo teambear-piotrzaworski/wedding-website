@@ -1,0 +1,450 @@
+<!doctype html>
+<!--
+  Zosia i Piotrek - 28.08.2026
+
+  SZKIELET STRONY. Wlasnosc architekta buildu.
+  Budowniczowie sekcji NIE edytuja tego pliku. Kazdy pisze wylacznie swoj
+  fragment w sections/<nazwa>.html; build.mjs wkleja go miedzy pare markerow
+  "at-section" / "at-endsection" o tej samej nazwie (patrz nizej w main).
+
+  Kontrakt sekcji, tokeny, API nieba i zakazy: DESIGN-SPEC.md
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zosia i Piotrek - 28.08.2026</title>
+<meta name="description" content="Zosia i Piotrek zapraszają na ślub 28 sierpnia 2026 nad jeziorem Święcajty. Plan dnia, dojazd, menu i potwierdzenie obecności.">
+<meta name="theme-color" content="#f3e6c9">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Zosia i Piotrek - 28.08.2026">
+<meta property="og:description" content="Ślub 28 sierpnia 2026 nad jeziorem Święcajty. Plan dnia, dojazd, menu i potwierdzenie obecności.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f3d9a6'/><circle cx='16' cy='14' r='6.5' fill='%23d2691e'/><rect x='3' y='21' width='26' height='2' rx='1' fill='%23a25626'/></svg>">
+
+<!-- Pierwsza plansza swiata (13:30) jest w krytycznej sciezce: hero stoi na niej
+     od pierwszej klatki, wiec nie moze doklejac sie po zaladowaniu czcionek.
+     Dwa preloady, rozlaczne media, wiec przegladarka pobiera dokladnie jeden. -->
+<link rel="preload" as="image" href="assets/photo/lake-1330.jpg"
+      media="(min-width: 861px), (orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photo/lake-1330-p.jpg"
+      media="(max-width: 860px) and (orientation: portrait)" fetchpriority="high">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap">
+
+<link rel="stylesheet" href="engine/scrollcraft.css">
+<link rel="stylesheet" href="assets/theme.css">
+
+<style>
+  /* Wylacznie styl atrap sekcji. Znika razem z atrapami po zlozeniu buildu. */
+  .w-todo {
+    min-height: 110vh;
+    display: grid;
+    place-items: center;
+    font-family: var(--sc-font-display);
+    font-size: var(--sc-t-lg);
+    color: var(--sc-ink-soft);
+    letter-spacing: var(--sc-track-wide);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<a class="w-skip" href="#tresc">Przejdź do treści</a>
+
+<!-- ========================================================================
+     NIEBO. Jedna warstwa nad cala strona, sterowana przez assets/sky.js.
+     Zadna sekcja nie rysuje wlasnego tla ani wlasnego nieba.
+     ===================================================================== -->
+
+<!-- data-sc-world nie wlacza tu trybu worldflight: silnik zbiera swiaty
+     wylacznie wewnatrz [data-sc-mode="worldflight"], a takiego na stronie nie
+     ma, wiec dla engine ten atrybut jest martwy. Czyta go harness kontrastu:
+     przed pomiarem chowa KAZDY element position: fixed, bo zwykle chrome maluje
+     PRZED tekstem i nie jest jego tlem. Niebo jest dokladnie odwrotnym
+     przypadkiem - jest jedynym tlem kazdej linii na stronie. Bez tego atrybutu
+     harness fotografowal goly kolor <html> i kazda linia na nocnym gruncie
+     wychodzila 1.16:1 nad tlem, ktore nigdy sie nie maluje. -->
+<!-- Swiat jest fotograficzny. Piec plansz tego samego kadru mazurskiego jeziora
+     o pieciu porach dnia lezy jako stos: kazda wyzsza wchodzi kryciem w swoim
+     oknie godzin (assets/photo-world.js) i zostaje na 1, przykrywajac poprzednia.
+     W danej chwili najwyzej jedna warstwa jest czesciowo przezroczysta, wiec
+     miedzy planszami nie ma ani szwu, ani spadku jasnosci.
+
+     Plansza pierwsza (13:30) ma zwykly src i preload w <head>: bez JS strona
+     stoi na niej statycznie i pozostaje w pelni czytelna. Pozostale cztery maja
+     adresy w data-* i doklejaja sie z wyprzedzeniem ok. godziny nieba-zegara
+     przed swoja kotwica, wiec przegladarka nigdy nie pobiera dziesieciu plikow
+     naraz. Pionowe warianty wchodzi <picture> na waskim ekranie w pionie:
+     ten sam brzeg, ale wyzszy kadr, wiec trzciny i cypel zostaja w kadrze.
+
+     Wektorowego slonca, tafli, brzegu, trzcin i gwiazd juz nie ma - plansze
+     niosa je same. Gradient na .sky zostaje jako grunt na czas ladowania. -->
+<div class="sky" data-sc-world aria-hidden="true">
+  <div class="sky__photo">
+
+    <picture class="sky__plate" data-plate="0" style="opacity: 1">
+      <source media="(max-width: 860px) and (orientation: portrait)"
+              srcset="assets/photo/lake-1330-p.jpg">
+      <img src="assets/photo/lake-1330.jpg" alt="" width="2560" height="1422"
+           decoding="async" fetchpriority="high">
+    </picture>
+
+    <picture class="sky__plate" data-plate="1">
+      <source media="(max-width: 860px) and (orientation: portrait)"
+              data-srcset="assets/photo/lake-1630-p.jpg">
+      <img data-src="assets/photo/lake-1630.jpg" alt="" width="2560" height="1422"
+           decoding="async"
+           src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    </picture>
+
+    <picture class="sky__plate" data-plate="2">
+      <source media="(max-width: 860px) and (orientation: portrait)"
+              data-srcset="assets/photo/lake-1945-p.jpg">
+      <img data-src="assets/photo/lake-1945.jpg" alt="" width="2560" height="1422"
+           decoding="async"
+           src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    </picture>
+
+    <picture class="sky__plate" data-plate="3">
+      <source media="(max-width: 860px) and (orientation: portrait)"
+              data-srcset="assets/photo/lake-2100-p.jpg">
+      <img data-src="assets/photo/lake-2100.jpg" alt="" width="2560" height="1422"
+           decoding="async"
+           src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    </picture>
+
+    <picture class="sky__plate" data-plate="4">
+      <source media="(max-width: 860px) and (orientation: portrait)"
+              data-srcset="assets/photo/lake-2300-p.jpg">
+      <img data-src="assets/photo/lake-2300.jpg" alt="" width="2560" height="1422"
+           decoding="async"
+           src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    </picture>
+
+  </div>
+</div>
+
+<div class="sc-grain" aria-hidden="true"></div>
+
+<!-- ========================================================================
+     CHROME = ZEGAR DNIA + PRZYCISK PLANU.
+     Nie pasek marki, nie licznik sekcji. Trzy obiekty, z ktorych klikalny
+     jest DOKLADNIE jeden:
+
+     1. .clock - sama zywa godzina dnia wesela. Ozdoba: bez ramki, bez
+        kursora, bez roli przycisku, z pointer-events: none. Nic nie robi.
+     2. .plan - jedyna kontrolka chrome: przycisk (obrys, ikona, slowo,
+        44 px celu dotykowego), ktory otwiera panel z CALYM planem dnia
+        (bez animacji wejscia, zawsze komplet) i skrotami do sekcji.
+        Zbudowany na <details>, wiec dziala takze bez JS i z klawiatury.
+        Wczesniej zegar i przycisk byly jednym chipem i nikt nie odgadywal,
+        ze cokolwiek da sie pod nim otworzyc.
+     3. .wayfinder - staly, dyskretny indeks sekcji na prawym marginesie
+        (od 1040 px). Rezerwuje mu miejsce --w-rail, wiec nigdy nie wchodzi
+        na kolumne tekstu. Ponizej 1040 px jego role przejmuje panel planu.
+
+     Wszystkie sa position: fixed, wiec harness kontrastu chowa je razem
+     z tekstem.
+     ===================================================================== -->
+<div class="chrome">
+
+  <p class="clock" aria-hidden="true"><span class="clock__time" data-sky-clock>13:10</span></p>
+
+  <details class="plan" id="panel-planu">
+    <summary class="plan__btn">
+      <span class="plan__kreski" aria-hidden="true"></span>
+      <span class="plan__slowo plan__slowo--zamkniety">Plan dnia</span>
+      <span class="plan__slowo plan__slowo--otwarty">Zamknij</span>
+    </summary>
+
+    <div class="plan__panel">
+      <div class="plan__sheet">
+
+        <nav class="plan__blok" aria-label="Skróty do sekcji">
+          <h2 class="plan__tytul">Na stronie</h2>
+          <ul class="plan__skroty">
+            <li><a href="#hero" data-nav-at="0">Start</a></li>
+            <li><a href="#miejsce">Miejsce</a></li>
+            <li><a href="#menu">Jedzonko</a></li>
+            <li><a href="#harmonogram">Plan dnia</a></li>
+            <li><a href="#informacje">Informacje</a></li>
+            <li><a href="#potwierdzenie" data-nav-at="0.78">Potwierdzenie</a></li>
+          </ul>
+        </nav>
+
+        <div class="plan__blok">
+          <h2 class="plan__tytul">Plan dnia</h2>
+          <ol class="plan__godziny">
+            <li><span class="plan__godz">14:00 - 14:15</span><span>Ceremonia zaślubin</span></li>
+            <li><span class="plan__godz">14:15 - 14:45</span><span>Życzenia od gości</span></li>
+            <li><span class="plan__godz">14:45 - 15:00</span><span>Toast szampanem</span></li>
+            <li><span class="plan__godz">15:00 - 16:00</span><span>Uroczysty obiad</span></li>
+            <li><span class="plan__godz">16:30 - 17:00</span><span>Beza i tort</span></li>
+            <li><span class="plan__godz">17:00 - 19:00</span><span>Pierwszy taniec i otwarcie parkietu</span></li>
+            <li><span class="plan__godz">19:00</span><span>Otwarcie bufetu gorącego</span></li>
+            <li><span class="plan__godz">19:30 - 20:00</span><span>Zdjęcia zachodzącego słońca</span></li>
+            <li><span class="plan__godz">19:30 - 22:00</span><span>Zabawa taneczna</span></li>
+            <li><span class="plan__godz">22:00</span><span>Niespodzianka</span></li>
+            <li><span class="plan__godz">22:30 - 23:30</span><span>Oczepiny</span></li>
+            <li><span class="plan__godz">24:00</span><span>Barszcz czerwony z krokietem</span></li>
+            <li><span class="plan__godz">00:00 i dalej</span><span>Dalsza zabawa</span></li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<nav class="wayfinder" aria-label="Sekcje strony">
+  <ol>
+    <li><a href="#hero" data-nav-at="0">Start</a></li>
+    <li><a href="#miejsce">Miejsce</a></li>
+    <li><a href="#menu">Jedzonko</a></li>
+    <li><a href="#harmonogram">Plan dnia</a></li>
+    <li><a href="#informacje">Informacje</a></li>
+    <li><a href="#potwierdzenie" data-nav-at="0.78">Potwierdzenie</a></li>
+  </ol>
+  <span class="wayfinder__rail" aria-hidden="true"><span class="wayfinder__dot"></span></span>
+</nav>
+
+<main id="tresc">
+
+  <!-- ==== PACZKA A ==================================================== -->
+  <!-- @section:hero -->
+  <section id="hero" data-sc-act="pin" data-sc-span="1.7" data-sky-hours="13.15 13.55">
+    <div data-sc-stage class="w-stage w-stage--center"><p class="w-todo">hero</p></div>
+  </section>
+  <!-- @endsection:hero -->
+
+  <!-- ==== PACZKA B ==================================================== -->
+  <!-- @section:miejsce -->
+  <section id="miejsce" class="w-act w-act--tight" data-sc-act="flow" data-sky-hours="13.6 13.9">
+    <p class="w-todo">miejsce</p>
+  </section>
+  <!-- @endsection:miejsce -->
+
+  <!-- ==== PACZKA D1 =====================================================
+       Karta jedzenia stoi ZARAZ PO MIEJSCU, we wczesnym popoludniu. Gosc
+       najpierw wie, gdzie jest i co bedzie jadl, a dopiero potem plan dnia
+       prowadzi go przez wesele az do rana. Lancuch godzin zostaje rosnacy:
+       13.15 -> 26.0, bez ani jednego cofniecia slonca. -->
+  <!-- @section:menu -->
+  <section id="menu" class="w-act" data-sc-act="flow" data-sky-hours="13.95 14.45">
+    <p class="w-todo">jedzonko</p>
+  </section>
+  <!-- @endsection:menu -->
+
+  <!-- ==== PACZKA C ==================================================== -->
+  <!-- @section:harmonogram -->
+  <section id="harmonogram" class="w-act" data-sc-act="flow" data-sky-stops="0:14.6 1:16.6">
+    <p class="w-todo">harmonogram, popołudnie</p>
+  </section>
+  <section id="zachod" data-sc-act="pin" data-sc-span="3.2" data-sky-stops="0:16.7 0.55:19.75 1:20.25">
+    <div data-sc-stage class="w-stage w-stage--trail"><p class="w-todo">zachód</p></div>
+  </section>
+  <section id="noc" class="w-act w-act--tight" data-sc-act="flow" data-sky-stops="0:20.4 1:25.0">
+    <p class="w-todo">wieczór</p>
+  </section>
+  <!-- @endsection:harmonogram -->
+
+  <!-- ==== PACZKA D2 =================================================== -->
+  <!-- @section:finale -->
+  <section id="informacje" class="w-act" data-sc-act="flow" data-sky-hours="25.1 25.6">
+    <p class="w-todo">istotne informacje</p>
+  </section>
+  <section id="potwierdzenie" data-sc-act="pin" data-sc-span="1.15" data-sky-hours="25.7 26.0">
+    <div data-sc-stage class="w-stage w-stage--center"><p class="w-todo">potwierdzenie</p></div>
+  </section>
+  <!-- @endsection:finale -->
+
+</main>
+
+<script src="engine/scrollcraft.js"></script>
+<script src="assets/sky.js"></script>
+<script src="assets/photo-world.js"></script>
+<script>
+  ScrollCraft.mount(document.body);
+  Sky.mount();
+  PhotoWorld.mount();
+
+  /* ----------------------------------------------------------------------
+     Chrome strony: panel planu + indeks sekcji.
+     Bez JS oba nadal dzialaja: <details> otwiera sie sam, a linki sa zwyklymi
+     kotwicami. JS dokłada trzy rzeczy: zamykanie panelu, ladowanie w srodku
+     aktu pinowanego i podswietlenie biezacej sekcji.
+     -------------------------------------------------------------------- */
+  (function () {
+    var panel = document.getElementById('panel-planu');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function zamknij(wrocFokus) {
+      if (!panel || !panel.open) return;
+      panel.open = false;
+      if (wrocFokus) {
+        var s = panel.querySelector('summary');
+        if (s) s.focus();
+      }
+    }
+
+    /* --- zamykanie panelu: wybor punktu, klikniecie poza, Escape ---------- */
+    if (panel) {
+      document.addEventListener('click', function (e) {
+        if (!panel.open) return;
+        if (!panel.contains(e.target)) zamknij(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') zamknij(true);
+      });
+    }
+
+    /* --- nawigacja do sekcji --------------------------------------------
+       Kotwica w akcie pinowanym ladowalaby na jego poczatku, czyli na scenie,
+       ktora dopiero zaczyna sie skladac. data-nav-at podaje postep aktu, na
+       ktorym scena jest juz czytelna, i tam celujemy. */
+    function celLinku(a) {
+      var id = (a.getAttribute('href') || '').slice(1);
+      var sec = id && document.getElementById(id);
+      if (!sec) return null;
+      var top = sec.getBoundingClientRect().top + window.scrollY;
+      var at = parseFloat(a.getAttribute('data-nav-at'));
+      var pinned = ['pin', 'scrub', 'pan'].indexOf(sec.getAttribute('data-sc-act')) > -1;
+      if (pinned && !isNaN(at)) {
+        top += Math.max(sec.offsetHeight - window.innerHeight, 0) * at;
+      }
+      var max = document.body.scrollHeight - window.innerHeight;
+      return { sec: sec, y: Math.max(0, Math.min(Math.round(top), max)) };
+    }
+
+    var linki = Array.prototype.slice.call(
+      document.querySelectorAll('.wayfinder a[href^="#"], .plan__skroty a[href^="#"]'));
+
+    linki.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var cel = celLinku(a);
+        if (!cel) return;
+        e.preventDefault();
+        zamknij(false);
+        window.scrollTo({ top: cel.y, behavior: reduce ? 'auto' : 'smooth' });
+        /* Kotwica ma tez przestawiac fokus, inaczej klawiatura zostaje w menu. */
+        cel.sec.setAttribute('tabindex', '-1');
+        cel.sec.focus({ preventScroll: true });
+      });
+    });
+
+    /* --- fokus musi ladowac na czyms, co widac --------------------------
+       Silnik radzi sobie z przypadkiem zwyklym: na focusin sprawdza cue
+       elementu i, jesli liczy sie ponizej 0.85, centruje go w oknie. Zostaja
+       dwie dziury, obie sprawdzone tabem na tej stronie:
+
+       1. AKT PINOWANY. Scena jest position: sticky, wiec trzyma jedno miejsce
+          w oknie przez caly akt. Wycentrowanie kontrolki jest wtedy osiagalne
+          tylko przez wyjazd scrollem PRZED akt, co parkuje postep na zerze i
+          zostawia cue zgaszone: telefony w #potwierdzenie byly na ekranie i
+          nadal niewidoczne (opacity 0). Trzeba zaparkowac AKT na postepie, na
+          ktorym okno cue tej kontrolki jest otwarte.
+       2. data-sc-in. Link "Zobacz na mapie" nie ma cue, tylko czeka na
+          IntersectionObserver, wiec silnik go nie widzi. Dopoki sekcja nie
+          weszla w okno, link jest poza ekranem i ma opacity 0.
+
+       Ten handler rejestruje sie PO silniku, wiec ma ostatnie slowo. */
+    var INTERAKTYWNE = 'a[href], button, summary, input, select, textarea, [tabindex="0"]';
+
+    function oknoCue(el) {
+      var q = (el.getAttribute('data-sc-cue') || '').trim().split(/\s+/).map(parseFloat);
+      var from = isNaN(q[0]) ? 0 : q[0];
+      if (q.length < 2 || isNaN(q[1])) return from + 0.22;   /* jednowartosciowe: rampa 0.18 */
+      var to = q[1];
+      var win = Math.max(to - from, 0.001);
+      var rIn = q.length > 2 && !isNaN(q[2]) ? q[2] : 0.3;
+      var rOut = q.length > 3 && !isNaN(q[3]) ? q[3] : 0.3;
+      return (from + win * rIn + (to - win * rOut)) / 2;     /* srodek plateau */
+    }
+
+    document.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (!el || !el.closest || !el.matches(INTERAKTYWNE)) return;
+
+      var akt = el.closest('[data-sc-act]');
+      if (!akt) return;
+
+      var widoczny = 1;
+      for (var n = el; n && n !== document.body; n = n.parentElement) {
+        widoczny *= parseFloat(getComputedStyle(n).opacity);
+        if (!(widoczny > 0)) break;
+      }
+      var r = el.getBoundingClientRect();
+      var naEkranie = r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+      if (widoczny > 0.9 && naEkranie) return;
+
+      var pinowany = ['pin', 'scrub', 'pan'].indexOf(akt.getAttribute('data-sc-act')) > -1;
+      var cue = el.closest('[data-sc-cue]');
+
+      function ustaw() {
+        if (pinowany && cue) {
+          var travel = Math.max(akt.offsetHeight - window.innerHeight, 0);
+          var top = akt.getBoundingClientRect().top + window.scrollY;
+          var cel = top + travel * Math.min(Math.max(oknoCue(cue), 0), 1);
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          window.scrollTo({ top: Math.max(0, Math.min(Math.round(cel), max)), behavior: 'instant' });
+        } else {
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      }
+
+      /* Wlasne przewiniecie przegladarki do elementu z fokusem dzieje sie PO
+         wyslaniu focusin, wiec sam handler przegrywa: zmierzone, scrollY wracalo
+         z 10802 na 10697 zaraz po nim. Ustawiamy wiec dwa razy - teraz, zeby nie
+         bylo przeskoku, i w nastepnej klatce, zeby miec ostatnie slowo. */
+      ustaw();
+      window.requestAnimationFrame(ustaw);
+    });
+
+    /* --- podswietlenie biezacej sekcji ----------------------------------- */
+    var cele = {};
+    linki.forEach(function (a) {
+      var id = (a.getAttribute('href') || '').slice(1);
+      if (!id) return;
+      (cele[id] = cele[id] || []).push(a);
+    });
+    /* Akty 4 i 5 nie maja wlasnej pozycji w menu, bo sa dalszym ciagiem planu
+       dnia. Przypisujemy je do tej samej pozycji, zeby podswietlenie nie gaslo
+       w polowie najdluzszego aktu strony. */
+    if (cele.harmonogram) {
+      cele.zachod = cele.harmonogram;
+      cele.noc = cele.harmonogram;
+    }
+    var sekcje = ['hero', 'miejsce', 'menu', 'harmonogram', 'zachod', 'noc', 'informacje', 'potwierdzenie']
+      .filter(function (id) { return cele[id]; })
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+
+    if (sekcje.length && 'IntersectionObserver' in window) {
+      var widoczne = {};
+      var aktywna = null;
+      var io = new IntersectionObserver(function (wpisy) {
+        wpisy.forEach(function (w) { widoczne[w.target.id] = w.isIntersecting; });
+        var teraz = null;
+        for (var i = 0; i < sekcje.length; i++) {
+          if (widoczne[sekcje[i].id]) teraz = sekcje[i].id;
+        }
+        if (teraz === aktywna) return;
+        if (aktywna && cele[aktywna]) {
+          cele[aktywna].forEach(function (a) { a.removeAttribute('aria-current'); });
+        }
+        aktywna = teraz;
+        if (aktywna && cele[aktywna]) {
+          cele[aktywna].forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+        }
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      sekcje.forEach(function (s) { io.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>

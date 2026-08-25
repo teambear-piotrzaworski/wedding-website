@@ -1,0 +1,205 @@
+<section id="menu" class="w-act" data-sc-act="flow" data-sky-hours="13.95 14.45">
+<style>
+/* ==========================================================================
+   AKT 3 - "Jedzonko". Karta calego dnia, podana zaraz po miejscu.
+   Wszystkie selektory scopowane id sekcji. Kolory, kroje i skale wylacznie
+   z theme.css / API nieba.
+
+   Karta stoi teraz we WCZESNYM POPOLUDNIU (godziny 13.95 - 14.45), a nie
+   w nocy: gosc dowiaduje sie najpierw gdzie i co bedzie jesc, a dopiero potem
+   plan dnia prowadzi go przez wesele az do rana. .w-panel bierze tlo z roli
+   --w-veil, ktora sky.js przewraca razem ze swiatem, wiec o tej porze karta
+   jest po prostu jasnym papierem na dziennym niebie. Zadnego wlasnego koloru
+   tu nie ma i nie moze byc.
+
+   Urzadzenie wejscia: flow + cue jednowartosciowe (grupy wchodza kolejno
+   i zostaja). NIE data-sc-in, bo poprzedni akt (#miejsce) juz go uzywa,
+   a zadne urzadzenie nie moze wystapic dwa razy pod rzad.
+   ========================================================================== */
+
+/* Oficjalne nazwy dan z pakietu sa dlugie i lamia sie na dwie linie, wiec karta
+   urosla. Budzet aktu (1.4 do 1.8 vh) zostaje ten sam, a doplacamy za niego
+   powietrzem wokol karty i ciasniejszym rytmem grup, nigdy skracaniem nazw. */
+#menu.w-act { padding-block: clamp(3.5rem, 9vh, 5.5rem); }
+
+#menu .menu__karta {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: left;
+  padding-block: clamp(1.35rem, 2.6vw, 2.25rem);
+}
+
+#menu .menu__glowa {
+  display: grid;
+  gap: var(--sc-3);
+  padding-block-end: var(--sc-4);
+}
+#menu .menu__lede {
+  color: var(--sc-ink-soft);
+  font-size: var(--sc-t-base);
+  max-width: 34ch;
+}
+
+#menu .menu__grupy { display: grid; }
+
+/* Wlos rozdziela grupy. Zadnych ramek, zadnych kart w karcie. */
+#menu .menu__grupa {
+  padding-block: 1.45rem 0;
+  border-block-start: 1px solid var(--sc-hairline);
+}
+#menu .menu__grupa:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+#menu .menu__grupa:last-child { padding-block-end: 1.45rem; }
+
+/* Nazwa grupy po lewej, realna godzina po prawej. */
+#menu .menu__nazwa {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sc-4);
+  margin: 0 0 var(--sc-4);
+  font-family: var(--sc-font-text);
+  font-size: var(--sc-t-sm);
+  font-weight: 600;
+  letter-spacing: var(--sc-track-wide);
+  text-transform: uppercase;
+  color: var(--sc-ink);
+  line-height: 1.2;
+}
+#menu .menu__pora {
+  flex: none;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.1em;
+}
+
+#menu .menu__dania {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+#menu .menu__dania > li {
+  font-size: var(--sc-t-base);
+  line-height: 1.45;
+  color: var(--sc-ink);
+}
+#menu .menu__opis {
+  display: block;
+  margin-block-start: 0.15em;
+  font-family: var(--sc-font-display);
+  font-style: italic;
+  font-size: var(--sc-t-base);
+  line-height: 1.3;
+  color: var(--sc-ink-soft);
+}
+
+/* Grupa serwowana o stalej porze: godzina przy pozycji, nie przy grupie. */
+#menu .menu__dania--pora > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sc-4);
+}
+
+#menu .menu__uwagi {
+  display: grid;
+  gap: var(--sc-3);
+  padding-block-start: var(--sc-4);
+  border-block-start: 1px solid var(--sc-hairline-strong);
+}
+#menu .menu__uwaga {
+  margin: 0;
+  font-size: var(--sc-t-sm);
+  line-height: 1.6;
+  color: var(--sc-ink);
+  max-width: 52ch;
+}
+#menu .menu__uwaga .w-label { color: var(--sc-ink); }
+
+@media (max-width: 700px) {
+  #menu.w-act { padding-block: clamp(2.25rem, 5.5vh, 3.25rem); }
+  #menu .menu__grupa { padding-block-start: 1.15rem; }
+  #menu .menu__grupa:last-child { padding-block-end: 1.15rem; }
+  /* Na 390 px prawie kazda oficjalna nazwa lamie sie na dwie linie, wiec to
+     interlinia decyduje o wysokosci karty. Ciasniej, ale nadal nad 1.35. */
+  #menu .menu__dania > li { line-height: 1.38; }
+}
+</style>
+
+  <div class="w-wrap">
+    <article class="menu__karta w-panel">
+
+      <header class="menu__glowa" data-sc-cue="0.04">
+        <h2 class="w-h2">Jedzonko</h2>
+        <p class="menu__lede">Karta całego dnia: od obiadu o 15:00 po barszcz o północy.</p>
+      </header>
+
+      <div class="menu__grupy">
+
+        <div class="menu__grupa" data-sc-cue="0.10">
+          <h3 class="menu__nazwa">Obiad<span class="w-label menu__pora">15:00</span></h3>
+          <ul class="menu__dania">
+            <li>Bursztynowy rosół z makaronem<span class="menu__opis">podawany w wazach</span></li>
+            <li>Pieczona karkówka z ziemniakami z koperkiem, prażoną cebulką oraz grillowanymi warzywami<span class="menu__opis">dla najmłodszych nuggetsy z frytkami i mizerią</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__grupa" data-sc-cue="0.16">
+          <h3 class="menu__nazwa">Zimne przekąski</h3>
+          <ul class="menu__dania">
+            <li>Mięsa pieczyste własnego wyrobu<span class="menu__opis">karkówka, schab, rolada z boczku</span></li>
+            <li>Polędwiczka wieprzowa zapiekana w cieście francuskim</li>
+            <li>Ziołowy naleśnik nadziewany pastami oraz szynką</li>
+            <li>Jaja faszerowane kolorowymi pastami</li>
+          </ul>
+        </div>
+
+        <div class="menu__grupa" data-sc-cue="0.22">
+          <h3 class="menu__nazwa">Sałatki</h3>
+          <ul class="menu__dania">
+            <li>Sałatka z kurczakiem i sosem gyros</li>
+            <li>Sałatka ziemniaczano-śledziowa</li>
+          </ul>
+        </div>
+
+        <div class="menu__grupa" data-sc-cue="0.28">
+          <h3 class="menu__nazwa">Kolacja bufetowa<span class="w-label menu__pora">od 19:00</span></h3>
+          <ul class="menu__dania">
+            <li>Pieczone udka kurczaka w sosie</li>
+            <li>Medaliony wieprzowe z ogórkiem kiszonym w sosie potrawkowym</li>
+            <li>Filet rybny z warzywami</li>
+            <li>Warzywa grillowane</li>
+            <li>Ziemniaki opiekane<span class="menu__opis">wszystko w bemarach, przez cały wieczór</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__grupa" data-sc-cue="0.34">
+          <h3 class="menu__nazwa">Bufet słodki i fingerfood</h3>
+          <ul class="menu__dania">
+            <li>Mazurski sękacz</li>
+            <li>Leśny mech</li>
+            <li>Panna cotta</li>
+          </ul>
+        </div>
+
+        <div class="menu__grupa" data-sc-cue="0.40">
+          <h3 class="menu__nazwa">O stałej porze</h3>
+          <ul class="menu__dania menu__dania--pora">
+            <li>Beza i tort<span class="w-label menu__pora">16:30</span></li>
+            <li>Barszcz czerwony z krokietem<span class="w-label menu__pora">24:00</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="menu__uwagi" data-sc-cue="0.48">
+        <p class="menu__uwaga">Menu przygotowujemy w dwóch wariantach: <span class="w-label">standard</span> albo <span class="w-label">vega</span>. Wybór deklarujecie przy potwierdzeniu obecności.</p>
+        <p class="menu__uwaga">Z dań wykluczone są orzechy, nasiona i pestki.</p>
+      </div>
+
+    </article>
+  </div>
+</section>

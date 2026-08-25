@@ -1,0 +1,286 @@
+<section id="harmonogram" class="w-act" data-sc-act="flow" data-sky-stops="0:14.6 1:16.6">
+<style>
+/* ==========================================================================
+   Paczka C: akty 3, 4, 5. Jeden blok stylu, kazdy selektor scopowany id.
+   Zadnych tokenow koloru, zadnych rodzin krojow, zadnego tla na sekcji.
+
+   WPIS PLANU DNIA JEST WSPOLNY. Jego uklad, skala, rytm i welon siedza
+   w theme.css (.w-list, .w-item, .w-item__co, .w-item__opis, .w-item__veil).
+   Tutaj zostaja wylacznie rzeczy, ktore naprawde naleza do aktu: gestosc
+   welonu przy tej porze dnia, kotwica kolumny, oprawa naglowka i wlos
+   horyzontu w szczycie.
+   ========================================================================== */
+
+/* Gestosc pasa swiatla przy trzech porach dnia. Ksztaltu nikt tu nie rusza:
+   ksztaltu nie ma (theme.css, filtr polowkowy o pelnym bleedzie). Popoludnie
+   ma grunt gladki i jasny, wiec pas jest szeptem; szczyt przechodzi przez
+   najjasniejsze miejsce calej strony, wiec bierze najwiecej; noc ma grunt
+   najciemniejszy, wiec wystarcza mniej niz w szczycie. */
+#harmonogram { --w-item-veil: 0.52; --veil-y: clamp(3.5rem, 20vh, 14rem); }
+#zachod      { --w-item-veil: 0.58; --veil-y: clamp(4rem, 24vh, 17rem); }
+#noc         { --w-item-veil: 0.52; --veil-y: clamp(4rem, 22vh, 15rem); }
+
+/* ---------------------------------------------------- akt 3: popoludnie -- */
+
+#harmonogram .w-h2 { font-size: var(--sc-t-3xl); }
+/* Welon stoi OBOK odslony, nie w niej: clip-path reveala tnie wlasny border box,
+   wiec welon w srodku zostalby przyciety do prostokata naglowka. Sama odslona
+   dostaje odrobine powietrza w pionie, zeby wyciecie nie zjadalo wydluzen. */
+#harmonogram .plan__glowa { position: relative; width: max-content; max-width: 100%; }
+#harmonogram .plan__odslona { padding-block: 0.14em; }
+#harmonogram .plan { margin-block-start: clamp(2.5rem, 8vh, 7rem); max-width: 46rem; }
+
+/* ---------------------------------------------- akt 4: zachod (szczyt) --- */
+
+/* Kopia zaczyna w gornej cwiartce kadru i narasta w dol: tarcza slonca, jej
+   odbicie i linia brzegu zostaja odsloniete przez caly akt, a kolumna ma dokad
+   rosnac bez przesuwania juz przeczytanych wpisow. */
+#zachod .w-stage {
+  align-content: start;
+  padding-block-start: clamp(2.25rem, 9vh, 5.5rem);
+}
+#zachod .zachod {
+  display: grid;
+  gap: var(--sc-5);
+  width: 100%;
+  max-width: 46rem;
+}
+/* Cztery wpisy musza zmiescic sie w JEDNYM kadrze, bo akt jest pinowany
+   i lista narasta. Wspolny rytm --w-item-air jest tu przyciety, ale to jedyna
+   liczba, ktora sie zmienia: uklad, skala i role wpisu zostaja te same. */
+#zachod .plan { --w-item-air: clamp(1.1rem, 3.4vh, 2.6rem); }
+
+/* Wlos horyzontu: jedyny element bespoke napedzony --sc-p. Rosnie z postepem
+   aktu i zostaje. Nie gasnie, bo nic tu juz nie gasnie. */
+#zachod .zachod__linia {
+  width: 100%;
+  transform-origin: right center;
+  transform: scaleX(clamp(0, calc(var(--sc-p, 0) * 1.35), 1));
+}
+
+/* ------------------------------------------------------ akt 5: wieczor --- */
+
+#noc { padding-block-end: max(calc(var(--sc-section) * 1.5), 18vh); }
+#noc .noc__glowa { position: relative; }
+/* Naglowek kinetyczny sklada sie liniami, wiec musi miec wiecej niz jedna. */
+#noc .noc__glowa .w-h2 { max-width: 14ch; }
+#noc .plan { margin-block-start: clamp(3rem, 9vh, 7rem); }
+
+/* ------------------------------------------------------ mniejsze ekrany -- */
+
+/* Pas idzie w poziomie od krawedzi do krawedzi tak samo na telefonie (body ma
+   overflow-x: clip), wiec zostaje tylko dlugosc zejscia. */
+@media (max-width: 700px) {
+  /* Telefon dostaje plansze pionowa: ten sam brzeg, ale ciasniej w poziomie,
+     wiec kolumna planu przechodzi przez trzciny i przez ciemny pas dalszego
+     brzegu na wiekszej dlugosci niz na desktopie. Zmierzone: 3.53:1 przy 0.52.
+     Pas musi tu byc gestszy; ksztaltu nadal nie ma, wiec nic nie widac. */
+  #harmonogram { --w-item-veil: 0.68; --veil-y: clamp(3rem, 15vh, 11rem); }
+  #zachod { --veil-y: clamp(3.5rem, 18vh, 13rem); }
+  #noc { --veil-y: clamp(3.5rem, 17vh, 12rem); }
+  #zachod .zachod__linia { transform-origin: left center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zachod .zachod__linia { transform: none; }
+}
+
+/* Niskie okna: narastajaca kolumna musi zmiescic sie w jednym kadrze. */
+@media (max-height: 760px) {
+  #zachod .w-stage { padding-block-start: clamp(1.5rem, 5vh, 3rem); }
+  #zachod .plan { --w-item-air: clamp(0.8rem, 2.4vh, 1.8rem); }
+  #zachod .w-item__co { font-size: var(--sc-t-lg); }
+}
+</style>
+
+  <div class="w-wrap">
+
+    <div class="plan__glowa">
+      <span class="w-veil" aria-hidden="true"></span>
+      <div class="plan__odslona w-above" data-sc-reveal="up" data-sc-reveal-at="0.02 0.18">
+        <h2 class="w-h2">Plan dnia</h2>
+      </div>
+    </div>
+
+    <ol class="w-list plan">
+
+      <li class="w-item" style="--w-item-at: 0.08">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="w-item__in w-above" data-sc-reveal="up" data-sc-reveal-at="0.11 0.29">
+          <p class="w-hour w-item__hour"><time datetime="2026-08-28T14:00">14:00 - 14:15</time></p>
+          <div class="w-item__tresc">
+            <h3 class="w-item__co">Ceremonia zaślubin</h3>
+            <p class="w-item__opis">Na miejscu, bez przejazdów.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="w-item" style="--w-item-at: 0.17">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="w-item__in w-above" data-sc-reveal="up" data-sc-reveal-at="0.20 0.38">
+          <p class="w-hour w-item__hour"><time datetime="2026-08-28T14:15">14:15 - 14:45</time></p>
+          <div class="w-item__tresc">
+            <h3 class="w-item__co">Życzenia od gości</h3>
+            <p class="w-item__opis">Przy 85 osobach zajmie to około 30 minut.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="w-item" style="--w-item-at: 0.27">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="w-item__in w-above" data-sc-reveal="up" data-sc-reveal-at="0.30 0.48">
+          <p class="w-hour w-item__hour"><time datetime="2026-08-28T14:45">14:45 - 15:00</time></p>
+          <div class="w-item__tresc">
+            <h3 class="w-item__co">Toast szampanem</h3>
+            <p class="w-item__opis">Zapraszamy gości do stołów.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="w-item w-item--cisza" style="--w-item-at: 0.37">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="w-item__in w-above" data-sc-reveal="up" data-sc-reveal-at="0.40 0.58">
+          <p class="w-hour w-item__hour"><time datetime="2026-08-28T15:00">15:00 - 16:00</time></p>
+          <div class="w-item__tresc">
+            <h3 class="w-item__co">Uroczysty obiad</h3>
+            <p class="w-item__opis">Dwuczęściowy ciepły posiłek: zupa i danie główne.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="w-item" style="--w-item-at: 0.49">
+        <span class="w-veil w-item__veil" aria-hidden="true"></span>
+        <div class="w-item__in w-above" data-sc-reveal="up" data-sc-reveal-at="0.52 0.70">
+          <p class="w-hour w-item__hour"><time datetime="2026-08-28T16:30">16:30 - 17:00</time></p>
+          <div class="w-item__tresc">
+            <h3 class="w-item__co">Beza i tort</h3>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section id="zachod" data-sc-act="pin" data-sc-span="3.2" data-sky-stops="0:16.7 0.55:19.75 1:20.25">
+  <div data-sc-stage class="w-stage w-stage--trail">
+    <div class="zachod">
+
+      <!-- Cue jednowartosciowe: wpis wchodzi i ZOSTAJE do konca aktu.
+           Cisza szczytu nie jest pusta scena w srodku, tylko przerwa miedzy
+           druga a trzecia pozycja (p 0.40 do 0.56): przez te chwile na scenie
+           nie przybywa nic nowego, a niebo robi zachod. Dokladnie w niej
+           inkaust przewraca sie jednym ruchem (sky.js, godziny 19.58 - 19.74),
+           i dokladnie w niej grunt fotograficzny konczy dojscie do planszy
+           zachodu (photo-world.js, przenikanie 17.80 -> 19.55). -->
+      <ol class="w-list w-list--mirror plan">
+
+        <li class="w-item" style="--w-item-at: 0.03">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.06">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T17:00">17:00 - 19:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Pierwszy taniec i otwarcie parkietu</h3>
+              <p class="w-item__opis">Idealny moment na zdjęcia z gośćmi, póki wszyscy mają mnóstwo energii.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.19">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.22">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T19:00">19:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Otwarcie bufetu gorącego</h3>
+              <p class="w-item__opis">Posiłki w bemarach czekają przez resztę wieczoru. Jecie, kiedy chcecie.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.53">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.56">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T19:30">19:30 - 20:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Zdjęcia zachodzącego słońca</h3>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.65">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.68">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T19:30">19:30 - 22:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Zabawa taneczna</h3>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+
+      <hr class="w-rule zachod__linia" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<section id="noc" class="w-act w-act--tight" data-sc-act="flow" data-sky-stops="0:20.4 1:25.0">
+  <div class="w-wrap">
+    <div class="w-col w-col--lead">
+
+      <!-- Okna cue policzone z rzeczywistego polozenia wpisow w sekcji: kazdy
+           osiaga pelne krycie, zanim jego srodek minie 70% wysokosci okna,
+           i trzyma do konca aktu. -->
+      <div class="noc__glowa">
+        <span class="w-veil" aria-hidden="true"></span>
+        <h2 class="w-h2 w-above" data-sc-cue="0.02" data-sc-kinetic="lines">Kiedy zapadnie zmrok</h2>
+      </div>
+
+      <ol class="w-list plan">
+
+        <li class="w-item" style="--w-item-at: 0.05">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.08">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T22:00">22:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Niespodzianka</h3>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.15">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.18">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-28T22:30">22:30 - 23:30</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Oczepiny</h3>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.27">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.30">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-29T00:00">24:00</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Barszcz czerwony z krokietem</h3>
+              <p class="w-item__opis">Ostatni ciepły posiłek tej nocy.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="w-item" style="--w-item-at: 0.39">
+          <span class="w-veil w-item__veil" aria-hidden="true"></span>
+          <div class="w-item__in w-above" data-sc-cue="0.42">
+            <p class="w-hour w-item__hour"><time datetime="2026-08-29T00:00">00:00 i dalej</time></p>
+            <div class="w-item__tresc">
+              <h3 class="w-item__co">Dalsza zabawa</h3>
+              <p class="w-item__opis">Impreza z DJ-em aż do rana.</p>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </div>
+</section>
