@@ -362,10 +362,10 @@ dnia` (`.w-h2`). Wpisy z CONTENT.md:
 |---|---|---|
 | 0.03 | nagłówek `Plan dnia` | `0.02 0.18` |
 | 0.18 | 14:00 do 14:15 Ceremonia zaślubin, na miejscu, bez przejazdów | `0.11 0.29` |
-| 0.34 | 14:15 do 14:45 Życzenia od gości, przy 85 osobach ok. 30 minut | `0.20 0.38` |
+| 0.34 | 14:15 do 14:45 Życzenia od gości | `0.20 0.38` |
 | 0.50 | 14:45 do 15:00 Toast szampanem, zaproszenie gości do stołów | `0.30 0.48` |
 | 0.66 | 15:00 do 16:00 Uroczysty obiad, dwuczęściowy ciepły posiłek (zupa i danie główne) | `0.40 0.58` |
-| 0.86 | 16:30 do 17:00 Beza i tort | `0.52 0.70` |
+| 0.86 | 16:30 do 17:00 Beza | `0.52 0.70` |
 
 Wpis obiadowy to **cisza autorska**: 1.6 raza więcej powietrza nad i pod nim,
 najspokojniejszy zestaw, żadnego dodatkowego efektu.
