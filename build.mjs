@@ -150,6 +150,16 @@ async function main() {
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
+
+  // Cache busting: kazdy deploy dostaje znacznik wersji doklejony do adresow
+  // zasobow w HTML, wiec przegladarka powracajacego goscia musi pobrac swieze
+  // pliki, gdy tylko odswiezy sam HTML (GitHub Pages trzyma go max 10 minut).
+  const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
+  html = html.replace(
+    /(["'(])((?:assets|engine)\/[A-Za-z0-9_/.-]+\.(?:css|js|jpg|png|webp|svg))(["')])/g,
+    `$1$2?v=${stamp}$3`
+  );
+
   await writeFile(path.join(DIST, 'index.html'), html, 'utf8');
   await cp(path.join(ROOT, 'engine'), path.join(DIST, 'engine'), { recursive: true });
   await cp(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
