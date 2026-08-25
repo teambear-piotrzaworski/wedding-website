@@ -52,7 +52,7 @@ BUFET SŁODKI / FINGERFOOD:
 - Mazurski sękacz
 - Leśny mech
 - Panna cotta
-(+ beza/tort 16:30, barszcz czerwony z krokietem o 24:00)
+(+ beza 16:30, barszcz czerwony z krokietem o 24:00)
 
 Uwagi: dwa warianty menu do deklaracji przy potwierdzeniu (standard / vega);
 z dań wykluczone orzechy, nasiona i pestki (alergia pana młodego).
